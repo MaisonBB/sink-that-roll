@@ -1,0 +1,17 @@
+# Cloudflare Pages configuration for sink-that-roll.com (project "sink-that-roll").
+# This file is the source of truth for the Pages project settings below.
+name = "sink-that-roll"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-10-10"
+
+# Creator / influencer applications (functions/api/creators.js)
+[[d1_databases]]
+binding = "DB"
+database_name = "sink-that-roll-creators"
+database_id = "a9abf38f-8ce2-43c4-80b0-5f60d650a980"
+
+# Email notifications go through the sink-that-roll-mailer Worker (folder /mailer).
+# Uncommented once that Worker exists:
+# [[services]]
+# binding = "MAILER"
+# service = "sink-that-roll-mailer"

@@ -1,0 +1,41 @@
+# Sink That Roll website: notes for future changes
+
+## Hosting
+- Repo MaisonBB/sink-that-roll, branch `main` → Cloudflare Pages project `sink-that-roll`
+  (account philbelan.kontrol@gmail.com). Custom domains: sink-that-roll.com, www.sink-that-roll.com.
+- `wrangler.toml` is the source of truth for Pages settings: output dir `./site`, D1 binding `DB`,
+  service binding `MAILER` (once the mailer Worker exists). Dashboard can't edit these.
+- Plain static site, no build step. Bump `?v=` on style.css / app.js in HTML after editing them
+  (returning visitors keep old copies otherwise).
+- Videos live in `site/assets/video/` (720p H.264, CRF 27, faststart; each < 6 MB; Pages max 25 MiB/file).
+  Source reels are in Philippe's Dropbox: `Sink That Roll/Video clips/`.
+
+## Brand rules
+- Never mention "Battleship" anywhere (trademark).
+- The game works with any bite-size food (same number of pieces each), not only sushi.
+- Colors: ocean #091e2e, salmon #f18a43, seafoam #a8d8d1, rice #f6f1e6, nori #0e2b3d. Fonts: Baloo + Nunito.
+- Round hit/miss tokens are the visual motif (countdown digits, step numbers, food icons).
+
+## Holiday sale (ends Dec 31, 2026, 11:59 PM Pacific)
+- Amazon price $39.95, regular $48.95. `window.SALE_END` in the <head> of site/index.html.
+- Everything marked `data-sale` hides automatically after the deadline; `data-after-sale` shows instead.
+- The reviews reel (`reviews-new-price.mp4`) announces "$39.95" on screen, so it sits inside the
+  `data-sale` section and disappears with the sale.
+- Cleanup after the sale: remove the sale strip, price card, #holiday-price section and the
+  data-sale / data-after-sale pairs, and update the meta description (it mentions $39.95).
+
+## Meta Pixel
+- Dataset "Sink That Roll Website", ID 2655173974987644 (business portfolio "Sink That Roll").
+- Loads immediately except for visitors in the EU/EEA, UK and Switzerland (asks via cookie banner,
+  country from /cdn-cgi/trace) and browsers sending Global Privacy Control. Choice key: localStorage
+  `str_cookie_choice`.
+- Events: PageView, ShopOnAmazon (any amazon.com link click), CreatorApplication (form sent).
+
+## Creator applications
+- Form on the homepage (#creators) → POST /api/creators (functions/api/creators.js).
+- Saved in D1 database `sink-that-roll-creators` (id a9abf38f-8ce2-43c4-80b0-5f60d650a980), table `creators`
+  (see schema.sql). Columns status/notes are for Philippe's follow-up; emailed = 1 once the email went out.
+- Email: via the `sink-that-roll-mailer` Worker (folder /mailer), from creators@sink-that-roll.com to
+  philbelan.kontrol@gmail.com, reply-to = the applicant. Its send_email binding is locked to that one
+  recipient, and the Worker has no public URL.
+- Offer: free game for a post, or paid collabs. No commission (sales are on Amazon only). US shipping only.
