@@ -13,7 +13,7 @@
 <script>/* Holiday price ends Dec 31, 2026 at 11:59 PM Pacific. After that, every [data-sale] block hides itself. */
 window.SALE_END=Date.parse('2026-12-31T23:59:59-08:00');if(Date.now()>window.SALE_END)document.documentElement.classList.add('sale-over');</script>
 <link rel="preload" href="assets/baloo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <!-- Meta Pixel (Sink That Roll Website dataset). Loads right away for most visitors; in the EU/EEA, UK and Switzerland it waits until the visitor clicks Accept. -->
 <script>(function(){
 var PIXEL='2655173974987644',KEY='str_cookie_choice';
@@ -49,6 +49,21 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
 <main id="top">
 
   <section class="hero">
+    <!-- Box-front artwork (from "shapes and artwork.ai"). Decorative: sweeps in on load, then floats. -->
+    <div class="hero-art" aria-hidden="true">
+    <div class="art warm a-grey" style="--d:.05s"><img src="assets/art/grey.webp" alt="" width="1032" height="964"></div>
+    <div class="art warm a-orange" style="--d:.15s"><img src="assets/art/orange.webp" alt="" width="999" height="577"></div>
+    <div class="art warm a-orange-light" style="--d:.3s"><img src="assets/art/orange-light.webp" alt="" width="768" height="570"></div>
+    <div class="art draw a-outline-warm" style="--d:.85s"><img src="assets/art/outline-warm.webp" alt="" width="756" height="594"></div>
+    <div class="art cool a-blue-dark" style="--d:.25s"><img src="assets/art/blue-dark.webp" alt="" width="766" height="661"></div>
+    <div class="art cool a-blue-light" style="--d:.4s"><img src="assets/art/blue-light.webp" alt="" width="765" height="661"></div>
+    <div class="art draw a-outline-cool" style="--d:.95s"><img src="assets/art/outline-cool.webp" alt="" width="767" height="663"></div>
+    <span class="art pop dot dot-lg" style="--d:1s"><i></i></span>
+    <span class="art pop dot dot-sm" style="--d:1.12s"><i></i></span>
+    <span class="art pop dot dot-navy" style="--d:1.18s"><i></i></span>
+    <span class="art pop dot dot-ring dot-r1" style="--d:1.26s"><i></i></span>
+    <span class="art pop dot dot-ring dot-r2" style="--d:1.34s"><i></i></span>
+    </div>
     <div class="hero-copy">
       <h1>Strategy never tasted so good.</h1>
       <p class="intro">A hide-and-seek sushi showdown for two, played right on the dinner table.</p>
@@ -78,6 +93,12 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
     </figure>
   </section>
 
+  <div class="waterline" aria-hidden="true">
+    <img src="assets/art/water.webp" alt="" width="2400" height="792">
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+  </div>
+
   <div class="ribbon" aria-hidden="true">
     <span>A little flirting.</span><i></i><span>A little rivalry.</span><i></i><span>A lot of sushi.</span>
   </div>
@@ -101,6 +122,7 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
   </section>
 
   <section class="how section" id="how" aria-labelledby="how-title">
+    <img class="accent accent-how" src="assets/art/blue-light.webp" alt="" aria-hidden="true" width="765" height="661" loading="lazy">
     <figure class="reel">
       <video class="reel-video" src="assets/video/how-to-play.mp4" poster="assets/video/how-to-play.webp" muted loop playsinline preload="none" data-autoplay aria-label="How to play Sink That Roll in under 30 seconds"></video>
       <button type="button" class="reel-sound" aria-pressed="false">Sound on</button>
@@ -139,6 +161,7 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
   </section>
 
   <section class="board-section section" id="board" aria-labelledby="board-title">
+    <img class="accent accent-board" src="assets/art/orange-light.webp" alt="" aria-hidden="true" width="768" height="570" loading="lazy">
     <div class="board-art photo-gallery">
       <img id="board-photo" src="assets/game-board.webp" alt="Sink That Roll 8 by 12 game board with captain screens, tokens and instructions on a table" loading="lazy" width="1536" height="1026">
       <div class="photo-thumbs" aria-label="Product photos">
@@ -274,7 +297,30 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
   </section>
 
   <section class="final section">
-    <div class="final-inner">
+    <div class="final-inner endcard" id="endcard">
+      <div class="end-art" aria-hidden="true">
+        <div class="art cool a-wave" style="--d:.1s"><img src="assets/art/wave-slab.webp" alt="" width="1677" height="1243" loading="lazy"></div>
+        <div class="art warm a-grey" style="--d:.05s"><img loading="lazy" src="assets/art/grey.webp" alt="" width="1032" height="964"></div>
+        <div class="art warm a-orange" style="--d:.15s"><img loading="lazy" src="assets/art/orange.webp" alt="" width="999" height="577"></div>
+        <div class="art warm a-orange-light" style="--d:.3s"><img loading="lazy" src="assets/art/orange-light.webp" alt="" width="768" height="570"></div>
+        <div class="art draw a-outline-warm" style="--d:.85s"><img loading="lazy" src="assets/art/outline-warm.webp" alt="" width="756" height="594"></div>
+        <div class="art cool a-blue-dark" style="--d:.25s"><img loading="lazy" src="assets/art/blue-dark.webp" alt="" width="766" height="661"></div>
+        <div class="art cool a-blue-light" style="--d:.4s"><img loading="lazy" src="assets/art/blue-light.webp" alt="" width="765" height="661"></div>
+        <div class="art draw a-outline-cool" style="--d:.95s"><img loading="lazy" src="assets/art/outline-cool.webp" alt="" width="767" height="663"></div>
+        <span class="art pop dot dot-lg" style="--d:1s"><i></i></span>
+        <span class="art pop dot dot-sm" style="--d:1.12s"><i></i></span>
+        <span class="art pop dot dot-navy" style="--d:1.18s"><i></i></span>
+        <span class="art pop dot dot-ring dot-r1" style="--d:1.26s"><i></i></span>
+        <span class="art pop dot dot-ring dot-r2" style="--d:1.34s"><i></i></span>
+      </div>
+      <div class="logo-build" aria-hidden="true">
+        <img class="lb lb-sink" src="assets/art/logo-sink.webp" alt="" width="1100" height="904" loading="lazy">
+        <img class="lb lb-roll" src="assets/art/logo-roll.webp" alt="" width="1100" height="904" loading="lazy">
+        <img class="lb lb-that" src="assets/art/logo-that.webp" alt="" width="1100" height="904" loading="lazy">
+        <img class="lb lb-torpedo" src="assets/art/logo-torpedo.webp" alt="" width="1100" height="904" loading="lazy">
+        <img class="lb lb-tm" src="assets/art/logo-tm.webp" alt="" width="1100" height="904" loading="lazy">
+        <span class="trail"></span><span class="trail"></span><span class="trail"></span><span class="trail"></span><span class="trail"></span>
+      </div>
       <h2>Ready, aim… let’s roll.</h2>
       <p>Your favorite person. Your favorite sushi. A night worth staying in for.</p>
       <a class="button dark" href="https://www.amazon.com/dp/B0HBV2VGGX" target="_blank" rel="noopener noreferrer"><span data-sale>Get it for $39.95 on Amazon</span><span data-after-sale>Shop on Amazon</span> <span aria-hidden="true">↗</span></a>
@@ -300,6 +346,6 @@ fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).th
   <a class="button small" href="https://www.amazon.com/dp/B0HBV2VGGX" target="_blank" rel="noopener noreferrer">Amazon <span aria-hidden="true">↗</span></a>
 </div>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

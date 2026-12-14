@@ -16,6 +16,18 @@
 - Colors: ocean #091e2e, salmon #f18a43, seafoam #a8d8d1, rice #f6f1e6, nori #0e2b3d. Fonts: Baloo + Nunito.
 - Round hit/miss tokens are the visual motif (countdown digits, step numbers, food icons).
 
+## Box-front artwork and animation (Dec 2026)
+- Shapes come from Philippe's Illustrator file `Sink That Roll/shapes and artwork.ai` (one shape per layer),
+  exported to `site/assets/art/` as WebP: orange, orange-light, grey, outline-warm, blue-dark, blue-light,
+  outline-cool, wave-slab (tilted water), water (full-width waterline), and the logo pieces logo-sink/roll/that/
+  torpedo/tm (all on the same 1100×904 canvas so they stack into the full logo).
+- Header + hero sit on a white "box front" stage (`.hero-art`): shapes sweep in on load, then float. The
+  `.waterline` below the hero sinks the page into the dark ocean. Small floating `.accent` shapes in #how and #board.
+- The last call to action (`#endcard`) mirrors the ads' logo ending: app.js adds `.armed`, then `.play` when it
+  scrolls into view (SINK drops, ROLL rises, THAT stamps, torpedo zooms in). With reduced motion or no JS,
+  everything simply shows, fully built.
+- Matching videos (logo animation 16:9 / 9:16, background loop) are in Dropbox `Video clips/Brand animations/`.
+
 ## Holiday sale (ends Dec 31, 2026, 11:59 PM Pacific)
 - Amazon price $39.95, regular $48.95. `window.SALE_END` in the <head> of site/index.html.
 - Everything marked `data-sale` hides automatically after the deadline; `data-after-sale` shows instead.

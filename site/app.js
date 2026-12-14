@@ -1,5 +1,5 @@
 /* Sink That Roll website behaviour: countdown, video reels, photo gallery,
-   Amazon click tracking and the creator application form. */
+   Amazon click tracking, the animated end card and the creator application form. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -96,6 +96,18 @@
       if (window.fbq) fbq('trackCustom', 'ShopOnAmazon', { button: a.textContent.replace(/\s+/g, ' ').trim() });
     });
   });
+
+  /* ---------- End card: shapes sweep in and the logo builds itself when it scrolls into view ---------- */
+  var endcard = document.getElementById('endcard');
+  if (endcard && !reduceMotion && 'IntersectionObserver' in window) {
+    endcard.classList.add('armed');
+    var eio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { endcard.classList.add('play'); eio.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    eio.observe(endcard);
+  }
 
   /* ---------- Creator application form ---------- */
   var form = document.getElementById('creator-form');
