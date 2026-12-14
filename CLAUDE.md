@@ -26,6 +26,8 @@
 - The last call to action (`#endcard`) mirrors the ads' logo ending: app.js adds `.armed`, then `.play` when it
   scrolls into view (SINK drops, ROLL rises, THAT stamps, torpedo zooms in). With reduced motion or no JS,
   everything simply shows, fully built.
+- The wave artwork (wave-slab, water) must always bleed off the frame: never show its cut ends or bottom edge.
+  In #endcard it is sized and placed so the foam line enters at the bottom and exits on the right.
 - Matching videos (logo animation 16:9 / 9:16, background loop) are in Dropbox `Video clips/Brand animations/`.
 
 ## Holiday sale (ends Dec 31, 2026, 11:59 PM Pacific)

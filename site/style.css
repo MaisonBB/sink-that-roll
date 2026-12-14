@@ -156,7 +156,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .end-art .a-orange-light{width:calc(var(--k)*23.1cqw);left:calc(var(--k)*-5.4cqw);top:calc(var(--k)*-.8cqw)}
 .end-art .a-grey{width:calc(var(--k)*30.9cqw);left:calc(var(--k)*-11.3cqw);top:calc(var(--k)*-3.8cqw)}
 .end-art .a-outline-warm{width:calc(var(--k)*22.8cqw);left:calc(var(--k)*-2.3cqw);top:calc(var(--k)*-5.8cqw)}
-.end-art .a-wave{width:calc(var(--kc,var(--k))*46.6cqw);left:calc(100% - var(--kc,var(--k))*38.6cqw);top:calc(100% - var(--kc,var(--k))*24.5cqw)}
+.end-art .a-wave{width:87.9cqw;left:calc(100% - 60.02cqw);top:calc(100% - 33.17cqw)}
 .end-art .a-blue-dark{width:calc(var(--kc,var(--k))*22.6cqw);left:calc(100% - var(--kc,var(--k))*35.1cqw);top:calc(100% - var(--kc,var(--k))*22.6cqw)}
 .end-art .a-blue-light{width:calc(var(--kc,var(--k))*22.7cqw);left:calc(100% - var(--kc,var(--k))*27.7cqw);top:calc(100% - var(--kc,var(--k))*27.9cqw)}
 .end-art .a-outline-cool{width:calc(var(--kc,var(--k))*22.7cqw);left:calc(100% - var(--kc,var(--k))*30.4cqw);top:calc(100% - var(--kc,var(--k))*24cqw)}
@@ -165,7 +165,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .end-art .dot-navy{width:calc(var(--k)*.9cqw);left:69cqw;top:6cqw}
 .end-art .dot-r1{width:calc(var(--k)*1.3cqw);left:20cqw;top:calc(100% - 16cqw)}
 .end-art .dot-r2{width:calc(var(--k)*1cqw);left:26cqw;top:calc(100% - 10cqw)}
-.endcard .a-wave img{animation-name:float-c;animation-duration:7s}
+@keyframes wave-in{from{transform:translateY(40%);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes wave-float{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,6px)}}
+/* the wave art always bleeds off the right and bottom edges: its cut ends and bottom are never visible */
+.endcard .a-wave{animation-name:wave-in;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+.endcard .a-wave img{animation-name:wave-float;animation-duration:7s}
 .endcard h2{color:var(--nori)}
 .endcard p{color:#3c5563}
 .endcard .button.dark{box-shadow:0 5px 0 #000c}
@@ -375,6 +379,7 @@ footer>span:last-child{margin-left:auto}
   .waterline img{width:230%;left:-70%;top:4px}
   .accent{display:none}
   .end-art{--k:1.6;--kc:1.15}
+  .end-art .a-wave{width:123.9cqw;left:calc(100% - 84.6cqw);top:calc(100% - 46.75cqw)}
   .final-inner.endcard{padding:26px 18px 125px}
   .logo-build{width:min(420px,88%)}
   .ribbon{gap:12px;padding:13px 12px;font-size:15px;white-space:nowrap}
