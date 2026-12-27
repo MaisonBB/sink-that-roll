@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var END = window.SALE_END || Date.parse('2026-12-31T23:59:59-08:00');
+  var END = window.SALE_END || Date.parse('2027-01-31T23:59:59-08:00');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Holiday price countdown ---------- */
+  /* ---------- Sale price countdown ---------- */
   var cd = {
     d: document.querySelector('[data-cd="d"]'),
     h: document.querySelector('[data-cd="h"]'),
