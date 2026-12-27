@@ -31,12 +31,14 @@
 - Matching videos (logo animation 16:9 / 9:16, background loop) are in Dropbox `Video clips/Brand animations/`.
 
 ## Holiday sale (ends Dec 31, 2026, 11:59 PM Pacific)
-- Amazon price $39.95, regular $48.95. `window.SALE_END` in the <head> of site/index.html.
+- Amazon price $32.95 since Dec 27 (was $39.95 from mid-Dec), regular $48.95. `window.SALE_END` in the
+  <head> of site/index.html. End date assumed unchanged (Dec 31) unless Philippe says otherwise.
 - Everything marked `data-sale` hides automatically after the deadline; `data-after-sale` shows instead.
-- The reviews reel (`reviews-new-price.mp4`) announces "$39.95" on screen, so it sits inside the
-  `data-sale` section and disappears with the sale.
+- The sale section's reel is now `the-game.mp4` (the 9:16 Meta ad video, silent, no price on screen).
+  The old reviews reel (`reviews-new-price.mp4`) announces "$39.95" on screen, so it is no longer used;
+  don't put it back while the price differs.
 - Cleanup after the sale: remove the sale strip, price card, #holiday-price section and the
-  data-sale / data-after-sale pairs, and update the meta description (it mentions $39.95).
+  data-sale / data-after-sale pairs, and update the meta description (it mentions the sale price).
 
 ## Meta Pixel
 - Dataset "Sink That Roll Website", ID 2655173974987644 (business portfolio "Sink That Roll").
