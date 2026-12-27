@@ -30,11 +30,11 @@
   In #endcard it is sized and placed so the foam line enters at the bottom and exits on the right.
 - Matching videos (logo animation 16:9 / 9:16, background loop) are in Dropbox `Video clips/Brand animations/`.
 
-## Date-night sale (ends Jan 31, 2027, 11:59 PM Pacific)
+## Date-night sale (ends Feb 14, 2027, Valentine's Day, 11:59 PM Pacific)
 - Amazon price $32.95 since Dec 27 (was $39.95 from mid-Dec), regular $48.95. `window.SALE_END` in the
-  <head> of site/index.html. Philippe is keeping $32.95 through January, leading up to Valentine's Day
-  (was a Dec 31 "holiday price"; reworded to "date-night price" on Dec 27). If he extends it to Feb 14,
-  change SALE_END and the "Jan 31" texts.
+  <head> of site/index.html. Philippe set the Amazon deal to run until Feb 14
+  (was a Dec 31 "holiday price"; reworded to "date-night price" on Dec 27). A reminder scheduled for
+  Feb 15, 10 AM Pacific asks to check Amazon and offer the cleanup below.
 - Everything marked `data-sale` hides automatically after the deadline; `data-after-sale` shows instead.
 - The sale section's reel is now `the-game.mp4` (the 9:16 Meta ad video, silent, no price on screen).
   The old reviews reel (`reviews-new-price.mp4`) announces "$39.95" on screen, so it is no longer used;

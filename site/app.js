@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var END = window.SALE_END || Date.parse('2027-01-31T23:59:59-08:00');
+  var END = window.SALE_END || Date.parse('2027-02-14T23:59:59-08:00');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Sale price countdown ---------- */
